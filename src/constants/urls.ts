@@ -19,5 +19,5 @@ export const whatsappWithText = (text: string) =>
 
 export const whatsappCotizacion = (producto: string) =>
   whatsappWithText(
-    `Hola PinoleroPrints, quiero una cotización para ${producto}. ¿Me podrias dar precios y tiempo de entrega?`,
+    `Hola PinoleroPrints, quiero una cotización para ${producto}. ¿Me podrías dar precios y tiempo de entrega?`,
   );

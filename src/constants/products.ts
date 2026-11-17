@@ -20,7 +20,7 @@ export const PRODUCTS: Product[] = [
     descripcion: [
       "Las camisetas personalizadas son la forma más directa de llevar una idea, un logo o un diseño a la calle. En PinoleroPrints producimos camisetas para uso personal, uniformes de trabajo, equipos, eventos y marcas que quieren una prenda con identidad propia. Cada pedido se revisa antes de imprimir para comprobar la resolución del arte, la ubicación del diseño y la compatibilidad con la técnica elegida.",
       "Trabajamos con distintas técnicas según el resultado que buscas. La impresión DTF es la opción habitual para diseños a color sobre prendas claras u oscuras: permite detalles finos, degradados y colores intensos con buena durabilidad al lavado. La sublimación se usa cuando la prenda y el acabado lo permiten, integrando la tinta en la fibra para un tacto más suave. El bordado es la alternativa para logos corporativos y uniformes que necesitan relieve y resistencia.",
-      "Puedes enviarnos tu arte terminado o pedirnos que lo adaptemos desde una referencia, un logo o una idea. También te orientamos sobre el tamaño del diseño, la zona de impresión y los formatos de archivo que funcionan mejor. Si no sabes qué técnica conviene, escríbenos con el diseño y la cantidad: te recomendamos la opción más adecuada y te cotizamos el pedido.",
+      "Podés enviarnos tu arte terminado o pedirnos que lo adaptemos desde una referencia, un logo o una idea. También te orientamos sobre el tamaño del diseño, la zona de impresión y los formatos de archivo que funcionan mejor. Si no sabés qué técnica conviene, escribinos con el diseño y la cantidad: te recomendamos la opción más adecuada y te cotizamos el pedido.",
     ],
     detalles: [
       {

@@ -11,10 +11,10 @@ const { services } = Astro.props;
 <section id="servicios" class="section container">
   <div class="section-header">
     <h2>Nuestros Servicios</h2>
-    <p>Soluciones profesionales para personalización y branding.</p>
+    <p>Producción propia y acompañamiento de marca, en un mismo lugar.</p>
   </div>
 
-  <div class="cards-grid">
+  <div class="cards-grid cards-grid--production">
     {services.map((servicio) => (
       <div class="card">
         <h3>{servicio.nombre}</h3>
@@ -22,4 +22,9 @@ const { services } = Astro.props;
       </div>
     ))}
   </div>
+
+  <p class="services-note">
+    ¿Tenés una empresa o una marca? También hacemos diseño e identidad.
+    <a href="/servicios-empresas/">Ver servicios para empresas →</a>
+  </p>
 </section>

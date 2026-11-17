@@ -1,10 +1,4 @@
 ---
-export interface Props {
-  whatsappUrl: string;
-}
-
-const { whatsappUrl } = Astro.props;
-
 const pasos = [
   {
     titulo: "Contanos tu idea",
@@ -33,14 +27,16 @@ const pasos = [
   <div class="container">
     <div class="section-header">
       <h2>Cómo funciona</h2>
-      <p>Claro desde el primer mensaje. Sin formularios largos ni compromisos.</p>
+      <p>Cuatro datos y listo. Claro desde el primer mensaje, sin compromisos.</p>
     </div>
 
-    <div class="steps-grid">
+    <div class="timeline">
       {
         pasos.map((paso, i) => (
-          <div class="step">
-            <span class="step-number">{String(i + 1).padStart(2, "0")}</span>
+          <div class="timeline-step">
+            <span class="timeline-dot" aria-hidden="true">
+              {String(i + 1).padStart(2, "0")}
+            </span>
             <h3>{paso.titulo}</h3>
             <p>{paso.texto}</p>
           </div>
@@ -50,10 +46,30 @@ const pasos = [
 
     <p class="steps-note">
       Para una cotización más rápida, mandanos
-      <strong>producto, cantidad, diseño y fecha aproximada</strong> por WhatsApp.
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-        Escribinos →
-      </a>
+      <strong>producto, cantidad, diseño y fecha aproximada</strong> en el formulario.
+      <a href="#cotizar">Ir a cotizar →</a>
     </p>
   </div>
 </section>
+
+<script is:inline>
+  const timeline = document.querySelector(".timeline");
+
+  if (timeline && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -40px 0px" },
+    );
+
+    timeline.querySelectorAll(".timeline-step").forEach((step) => observer.observe(step));
+  }
+</script>

@@ -2,7 +2,7 @@ export { URLS, whatsappWithText, whatsappCotizacion } from "./urls.ts";
 export type { Urls } from "./urls.ts";
 export { ATTENTION_HOURS } from "./contact.ts";
 export { SITE, localBusinessSchema } from "./seo.ts";
-export { SERVICES } from "./services.ts";
+export { SERVICES, BUSINESS_SERVICES, BUSINESS_STEPS } from "./services.ts";
 export type { Service } from "./services.ts";
 export { PRODUCTS } from "./products.ts";
 export type { Product } from "./products.ts";

@@ -1,6 +1,14 @@
 @import "./tokens.css";
 @import "tailwindcss";
 
+@font-face {
+    font-family: "Bricolage Grotesque";
+    src: url("/fonts/bricolage-grotesque-latin.woff2") format("woff2");
+    font-style: normal;
+    font-weight: 400 800;
+    font-display: swap;
+}
+
 html {
     scroll-behavior: smooth;
 }
@@ -9,7 +17,31 @@ body {
     margin: 0;
     background: var(--color-bg);
     color: var(--color-text);
-    font-family: Arial, sans-serif;
+    font-family: var(--font-sans);
+    caret-color: var(--color-accent);
+}
+
+::selection {
+    background: var(--color-primary);
+    color: var(--color-text);
+}
+
+:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+}
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--color-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--color-border-strong);
+    border-radius: 999px;
 }
 
 a {
@@ -98,6 +130,8 @@ a {
 
 .hero {
     border-bottom: 1px solid var(--color-border);
+    background-image: url("/images/paper-grain.png");
+    background-repeat: repeat;
 }
 
 .hero-grid {
@@ -117,13 +151,15 @@ a {
 
 .hero-title {
     font-size: 5rem;
-    font-weight: 900;
+    font-weight: 800;
     line-height: 1;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
 }
 
 .hero-title span {
     display: block;
-    color: var(--color-primary);
+    color: var(--color-accent);
 }
 
 .hero-text {
@@ -131,6 +167,28 @@ a {
     font-size: 1.1rem;
     line-height: 1.8;
     margin: 2rem 0;
+    max-width: 65ch;
+}
+
+@keyframes hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(14px);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.hero-grid > * {
+    animation: hero-in 0.65s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-grid > :nth-child(2) {
+    animation-delay: 0.08s;
 }
 
 .hero-buttons {
@@ -159,7 +217,9 @@ a {
 
 .section-header h2 {
     font-size: 4rem;
-    font-weight: 900;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
 }
 
 .section-header p {
@@ -196,10 +256,11 @@ a {
 .product-content h3,
 .product-name {
     font-size: 1.7rem;
+    text-wrap: balance;
 }
 
 .product-name:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-accent);
 }
 
 .card p {
@@ -222,6 +283,151 @@ a {
     padding: 1.5rem;
 }
 
+/* SERVICIOS PARA EMPRESAS (página secundaria) */
+
+.cards-grid--production {
+    grid-template-columns: repeat(4, 1fr);
+}
+
+.business-track {
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 24px;
+    padding: 2rem;
+}
+
+.business-steps {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 1.25rem;
+}
+
+.business-steps li {
+    display: grid;
+    grid-template-columns: 28px 1fr;
+    gap: 0.75rem;
+}
+
+.business-step-n {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    padding-top: 0.15rem;
+}
+
+.business-steps h3,
+.business-steps h4 {
+    font-size: 1rem;
+    margin: 0 0 0.25rem;
+}
+
+.business-steps p {
+    color: var(--color-text-subtle);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.business-track--teaser {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Blur escalonado del CodePen, sobre toda la caja de "Cómo trabajamos". */
+.gradient-blur {
+    position: absolute;
+    z-index: 5;
+    inset: 0;
+    pointer-events: none;
+}
+
+.gradient-blur > div,
+.gradient-blur::before,
+.gradient-blur::after {
+    position: absolute;
+    inset: 0;
+}
+
+.gradient-blur::before {
+    content: "";
+    z-index: 1;
+    backdrop-filter: blur(0.5px);
+    mask: linear-gradient(to bottom, transparent 0%, #000 12.5%, #000 25%, transparent 37.5%);
+}
+
+.gradient-blur > div:nth-of-type(1) {
+    z-index: 2;
+    backdrop-filter: blur(1px);
+    mask: linear-gradient(to bottom, transparent 12.5%, #000 25%, #000 37.5%, transparent 50%);
+}
+
+.gradient-blur > div:nth-of-type(2) {
+    z-index: 3;
+    backdrop-filter: blur(2px);
+    mask: linear-gradient(to bottom, transparent 25%, #000 37.5%, #000 50%, transparent 62.5%);
+}
+
+.gradient-blur > div:nth-of-type(3) {
+    z-index: 4;
+    backdrop-filter: blur(4px);
+    mask: linear-gradient(to bottom, transparent 37.5%, #000 50%, #000 62.5%, transparent 75%);
+}
+
+.gradient-blur > div:nth-of-type(4) {
+    z-index: 5;
+    backdrop-filter: blur(8px);
+    mask: linear-gradient(to bottom, transparent 50%, #000 62.5%, #000 75%, transparent 87.5%);
+}
+
+.gradient-blur > div:nth-of-type(5) {
+    z-index: 6;
+    backdrop-filter: blur(16px);
+    mask: linear-gradient(to bottom, transparent 62.5%, #000 75%, #000 87.5%, transparent 100%);
+}
+
+.gradient-blur > div:nth-of-type(6) {
+    z-index: 7;
+    backdrop-filter: blur(32px);
+    mask: linear-gradient(to bottom, transparent 75%, #000 87.5%, #000 100%);
+}
+
+.gradient-blur::after {
+    content: "";
+    z-index: 8;
+    backdrop-filter: blur(64px);
+    mask: linear-gradient(to bottom, transparent 87.5%, #000 100%);
+}
+
+.business-track-teaser-label {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 1.5rem;
+    z-index: 9;
+    text-align: center;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+/* PÁGINA DE SERVICIOS PARA EMPRESAS */
+
+.business-page-grid {
+    max-width: 800px;
+    margin-top: 3rem;
+}
+
+.business-page-grid .business-track h2 {
+    font-size: 1.6rem;
+    margin: 0 0 1.5rem;
+    text-wrap: balance;
+}
+
 /* PRODUCT DETAIL */
 
 .product-detail {
@@ -238,7 +444,7 @@ a {
 }
 
 .breadcrumb a:hover {
-    color: var(--color-primary-hover);
+    color: var(--color-accent);
 }
 
 .product-detail-grid {
@@ -250,9 +456,10 @@ a {
 
 .product-detail h1 {
     font-size: 3rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.1;
     margin-bottom: 2rem;
+    text-wrap: balance;
 }
 
 .product-detail p {
@@ -279,8 +486,9 @@ a {
 
 .detail-block h2 {
     font-size: 2rem;
-    font-weight: 800;
+    font-weight: 700;
     margin-bottom: 1rem;
+    text-wrap: balance;
 }
 
 .faq-item {
@@ -319,7 +527,7 @@ a {
 
 .faq-item summary::after {
     content: "+";
-    color: var(--color-primary-hover);
+    color: var(--color-accent);
     font-size: 1.5rem;
     line-height: 1;
     transition: transform 0.25s ease;
@@ -353,7 +561,8 @@ a {
         transition: none;
     }
 
-    .faq-item p {
+    .faq-item p,
+    .hero-grid > * {
         animation: none;
     }
 }
@@ -364,7 +573,7 @@ a {
 
 .back-link a,
 .faq-link {
-    color: var(--color-primary-hover);
+    color: var(--color-accent);
 }
 
 .faq-link {
@@ -383,14 +592,16 @@ a {
 
 .about-title {
     font-size: 3rem;
-    font-weight: 800;
+    font-weight: 700;
     margin-bottom: 1.5rem;
+    text-wrap: balance;
 }
 
 .about-text {
     color: var(--color-text-muted);
     line-height: 1.8;
     margin-bottom: 1.5rem;
+    max-width: 65ch;
 }
 
 .about-image {
@@ -539,7 +750,16 @@ a {
     }
 
     .banner {
-        width: 150px;
+        width: 140px;
+    }
+
+    .header-content {
+        flex-wrap: wrap;
+    }
+
+    .header-content .btn-primary {
+        width: auto;
+        flex-shrink: 0;
     }
 
     .btn-primary,
@@ -696,44 +916,88 @@ a {
 
 /* PROCESS */
 
-.steps-grid {
+.timeline {
+    --timeline-gap: 1.5rem;
+    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 1.5rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: var(--timeline-gap);
 }
 
-.step {
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 24px;
-    padding: 2rem 1.5rem;
+.timeline-step {
+    position: relative;
+    display: grid;
+    align-content: start;
+    gap: 0.9rem;
 }
 
-.step-number {
-    color: var(--color-primary-hover);
-    font-weight: 900;
-    font-size: 1.2rem;
+.timeline-step:not(:first-child)::before {
+    content: "";
+    position: absolute;
+    top: 15px;
+    left: calc(-100% - var(--timeline-gap));
+    width: calc(100% + var(--timeline-gap));
+    height: 2px;
+    background: var(--color-border-strong);
 }
 
-.step h3 {
-    font-size: 1.3rem;
-    margin: 0.75rem 0;
+.timeline-dot {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    box-sizing: border-box;
+    border-radius: 50%;
+    border: 2px solid var(--color-border-strong);
+    background: var(--color-bg);
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
 }
 
-.step p {
+.timeline-step h3 {
+    font-size: 1.15rem;
+    margin: 0;
+    text-wrap: balance;
+}
+
+.timeline-step p {
     color: var(--color-text-subtle);
     line-height: 1.7;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    margin: 0;
 }
 
-.steps-note {
+html.js .timeline-step {
+    opacity: 0;
+    transform: translateY(10px);
+    filter: blur(3px);
+    transition:
+        opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.js .timeline-step.is-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+}
+
+.steps-note,
+.services-note {
     text-align: center;
     color: var(--color-text-muted);
     margin: 3rem 0 0;
+    line-height: 1.7;
 }
 
-.steps-note a {
-    color: var(--color-primary-hover);
+.steps-note a,
+.services-note a {
+    color: var(--color-accent);
 }
 
 /* QUOTE + CONTACT */
@@ -793,8 +1057,44 @@ a {
 .form-field input:focus,
 .form-field select:focus,
 .form-field textarea:focus {
-    outline: none;
     border-color: var(--color-primary);
+}
+
+.form-advanced {
+    border: 1px solid var(--color-border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    color: var(--color-text-muted);
+}
+
+.form-advanced summary {
+    cursor: pointer;
+}
+
+.form-advanced select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 0.75rem;
+    background: var(--color-surface);
+    color: var(--color-text);
+    border: 1px solid var(--color-border-strong);
+    border-radius: 12px;
+    padding: 0.85rem 1rem;
+    font: inherit;
+}
+
+.form-status {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.9rem;
+}
+
+.form-status a {
+    color: var(--color-accent);
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 .form-note {
@@ -821,7 +1121,7 @@ a {
 }
 
 .contact-card a {
-    color: var(--color-primary-hover);
+    color: var(--color-accent);
 }
 
 .contact-card .btn-secondary {
@@ -836,13 +1136,46 @@ a {
 }
 
 @media (max-width: 900px) {
-    .steps-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .timeline {
+        display: block;
+        padding-left: 3rem;
+    }
+
+    .timeline::before {
+        content: "";
+        position: absolute;
+        left: 15px;
+        top: 16px;
+        bottom: 16px;
+        width: 2px;
+        background: var(--color-border-strong);
+    }
+
+    .timeline-step {
+        margin-bottom: 2.5rem;
+    }
+
+    .timeline-step:last-child {
+        margin-bottom: 0;
+    }
+
+    .timeline-step:not(:first-child)::before {
+        display: none;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        left: -3rem;
+        top: 0;
     }
 
     .quote-grid,
     .form-row {
         grid-template-columns: 1fr;
+    }
+
+    .cards-grid--production {
+        grid-template-columns: repeat(2, 1fr);
     }
 
     .mobile-faq-link {
@@ -856,7 +1189,7 @@ a {
     }
 
     .mobile-faq-link:hover {
-        color: var(--color-primary-hover);
+        color: var(--color-accent);
     }
 }
 
@@ -865,7 +1198,22 @@ a {
         margin-top: 0;
     }
 
-    .steps-grid {
+    .cards-grid--production {
         grid-template-columns: 1fr;
+    }
+
+    .business-track {
+        padding: 1.5rem;
+    }
+}
+
+/* Va al final para ganar la cascada sobre html.js .timeline-step. */
+@media (prefers-reduced-motion: reduce) {
+    html.js .timeline-step,
+    html.js .timeline-step.is-visible {
+        opacity: 1;
+        transform: none;
+        filter: none;
+        transition: none;
     }
 }

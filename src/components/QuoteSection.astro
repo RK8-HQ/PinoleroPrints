@@ -2,121 +2,169 @@
 import { ATTENTION_HOURS } from "@/constants";
 
 export interface Props {
-  whatsappUrl: string;
+    whatsappUrl: string;
 }
 
 const { whatsappUrl } = Astro.props;
 ---
 
 <section id="cotizar" class="section">
-  <div class="container quote-grid">
-    <div>
-      <div class="section-header section-header--left">
-        <h2>Cotizá tu pedido</h2>
-        <p>Contanos qué querés hacer y armamos el WhatsApp con tu solicitud lista.</p>
-      </div>
+    <div class="container quote-grid">
+        <div>
+            <div class="section-header section-header--left">
+                <h2>Cotizá tu pedido</h2>
+                <p>
+                    Con cuatro datos armamos el WhatsApp con tu solicitud lista.
+                </p>
+            </div>
 
-      <form id="quote-form" class="quote-form">
-        <div class="form-row">
-          <label class="form-field">
-            <span>Nombre</span>
-            <input name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" />
-          </label>
+            <form id="quote-form" class="quote-form">
+                <div class="form-row">
+                    <label class="form-field">
+                        <span>Producto</span>
+                        <select name="producto" required>
+                            <option value="">Elegí uno</option>
+                            <option>Camisetas</option>
+                            <option>Tote Bags</option>
+                            <option>Mugs</option>
+                            <option>Otro</option>
+                        </select>
+                    </label>
 
-          <label class="form-field">
-            <span>Producto</span>
-            <select name="producto">
-              <option value="">Elegí uno</option>
-              <option>Camisetas</option>
-              <option>Tote Bags</option>
-              <option>Mugs</option>
-              <option>Otro</option>
-            </select>
-          </label>
+                    <label class="form-field">
+                        <span>Cantidad aproximada</span>
+                        <input
+                            name="cantidad"
+                            type="text"
+                            inputmode="numeric"
+                            placeholder="Ej. 12"
+                            required
+                        />
+                    </label>
+                </div>
+
+                <div class="form-row">
+                    <label class="form-field">
+                        <span>Fecha aproximada</span>
+                        <input
+                            name="fecha"
+                            type="text"
+                            placeholder="Ej. 20 de noviembre"
+                            required
+                        />
+                    </label>
+
+                    <label class="form-field">
+                        <span>Nombre (opcional)</span>
+                        <input
+                            name="nombre"
+                            type="text"
+                            autocomplete="name"
+                            placeholder="Tu nombre"
+                        />
+                    </label>
+                </div>
+
+                <label class="form-field">
+                    <span>Tu diseño</span>
+                    <textarea
+                        name="detalles"
+                        placeholder="Contanos el diseño, las tallas y los colores."
+                        required
+                    ></textarea>
+                </label>
+
+                <details class="form-advanced">
+                    <summary>Técnica (opcional)</summary>
+                    <select name="tecnica">
+                        <option value="">No sé, ayúdenme</option>
+                        <option>DTF</option>
+                        <option>Sublimación</option>
+                        <option>Bordado</option>
+                        <option>Grabado láser</option>
+                    </select>
+                </details>
+
+                <button type="submit" class="btn-primary big">
+                    Enviar por WhatsApp
+                </button>
+                <p class="form-status" role="status" aria-live="polite"></p>
+            </form>
         </div>
 
-        <div class="form-row">
-          <label class="form-field">
-            <span>Cantidad aproximada</span>
-            <input name="cantidad" type="text" placeholder="Ej. 12 unidades" />
-          </label>
-
-          <label class="form-field">
-            <span>Técnica</span>
-            <select name="tecnica">
-              <option value="">Elegí una</option>
-              <option>DTF</option>
-              <option>Sublimación</option>
-              <option>Bordado</option>
-              <option>Grabado láser</option>
-              <option>No sé, asesórenme</option>
-            </select>
-          </label>
-        </div>
-
-        <label class="form-field">
-          <span>Fecha aproximada</span>
-          <input name="fecha" type="text" placeholder="Ej. 20 de noviembre" />
-        </label>
-
-        <label class="form-field">
-          <span>Detalles del diseño</span>
-          <textarea
-            name="detalles"
-            placeholder="Contanos el diseño, las tallas, los colores y cualquier detalle que ayude a cotizar."
-          ></textarea>
-        </label>
-
-        <button type="submit" class="btn-primary big">Enviar por WhatsApp</button>
-        <p class="form-note">No se envía nada hasta que confirmes en WhatsApp.</p>
-      </form>
+        <aside class="contact-card">
+            <h3>Hablemos</h3>
+            <p>
+                WhatsApp:{" "}
+                <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+                    +505 8820 7075
+                </a>
+            </p>
+            <p>Horario de atención: {ATTENTION_HOURS}</p>
+            <p>Retiro y envíos: coordinamos los detalles al cotizar.</p>
+            <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+            >
+                Abrir WhatsApp
+            </a>
+        </aside>
     </div>
-
-    <aside class="contact-card">
-      <h3>Hablemos</h3>
-      <p>WhatsApp: <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">+505 8820 7075</a></p>
-      <p>Horario de atención: {ATTENTION_HOURS}</p>
-      <p>Retiro y envíos: coordinamos los detalles al cotizar.</p>
-      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary">
-        Abrir WhatsApp
-      </a>
-    </aside>
-  </div>
 </section>
 
 <script>
-  import { whatsappWithText } from "@/constants/urls";
+    import { whatsappWithText } from "@/constants/urls";
 
-  const form = document.querySelector<HTMLFormElement>("#quote-form");
+    const form = document.querySelector<HTMLFormElement>("#quote-form");
+    const status = document.querySelector<HTMLElement>(".form-status");
 
-  if (form) {
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
+    if (form && status) {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
 
-      const data = new FormData(form);
-      const campos: [string, string][] = [
-        ["Nombre", "nombre"],
-        ["Producto", "producto"],
-        ["Cantidad", "cantidad"],
-        ["Técnica", "tecnica"],
-        ["Fecha", "fecha"],
-        ["Detalles", "detalles"],
-      ];
+            const data = new FormData(form);
+            const campos: [string, string][] = [
+                ["Producto", "producto"],
+                ["Cantidad", "cantidad"],
+                ["Fecha", "fecha"],
+                ["Nombre", "nombre"],
+                ["Diseño", "detalles"],
+                ["Técnica", "tecnica"],
+            ];
 
-      const lineas = campos
-        .map(([etiqueta, nombre]) => ({
-          etiqueta,
-          valor: String(data.get(nombre) ?? "").trim(),
-        }))
-        .filter(({ valor }) => valor.length > 0)
-        .map(({ etiqueta, valor }) => `${etiqueta}: ${valor}`);
+            const lineas = campos
+                .map(([etiqueta, nombre]) => ({
+                    etiqueta,
+                    valor: String(data.get(nombre) ?? "").trim(),
+                }))
+                .filter(({ valor }) => valor.length > 0)
+                .map(({ etiqueta, valor }) => `${etiqueta}: ${valor}`);
 
-      const mensaje = [
-        "Hola PinoleroPrints, quiero una cotización.",
-        ...lineas,
-      ].join("\n");
+            const mensaje = [
+                "Hola PinoleroPrints, quiero una cotización.",
+                ...lineas,
+            ].join("\n");
 
-      window.open(whatsappWithText(mensaje), "_blank", "noopener,noreferrer");
-    });
-  }
+            const url = whatsappWithText(mensaje);
+            status.textContent = "Abriendo WhatsApp…";
+
+            // Sin "noopener" en las features: con eso window.open devuelve null
+            // aunque el popup se abra. Se blinda luego con opener = null.
+            const popup = window.open(url, "_blank");
+
+            if (popup) {
+                popup.opener = null;
+            } else {
+                status.textContent = "No pudimos abrir WhatsApp. ";
+                const link = document.createElement("a");
+                link.href = url;
+                link.textContent = "Abrí este link";
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+                status.append(link);
+            }
+        });
+    }
 </script>

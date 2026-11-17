@@ -26,6 +26,13 @@ const {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link
+            rel="preload"
+            href="/fonts/bricolage-grotesque-latin.woff2"
+            as="font"
+            type="font/woff2"
+            crossorigin
+        />
         <meta name="theme-color" content="#0d0d0d" />
         <meta name="description" content={description} />
         <link rel="canonical" href={canonical} />
@@ -72,12 +79,6 @@ const {
     </head>
     <body>
         <slot />
-        <!-- Cloudflare Web Analytics -->
-        <script
-            defer
-            src="https://static.cloudflareinsights.com/beacon.min.js"
-            data-cf-beacon='{"token": "45f4a7ee4b5e404d877a99e4ea86436a"}'
-        ></script><!-- End Cloudflare Web Analytics -->
     </body>
 </html>
 <style>
@@ -85,6 +86,5 @@ const {
     body {
         margin: 0;
         width: 100%;
-        height: 100%;
     }
 </style>

@@ -1,0 +1,116 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import {
+    BUSINESS_STEPS,
+    INNER_NAV_LINKS,
+    SITE,
+    whatsappWithText,
+} from "@/constants";
+
+const whatsappUrl = whatsappWithText(
+    "Hola PinoleroPrints, quiero hablar de servicios para mi empresa.",
+);
+const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: "Servicios para empresas",
+    serviceType: "Diseño gráfico y personalización empresarial",
+    description:
+        "Diseño gráfico, identidad de marca y personalización corporativa para PYMEs y empresas en Nicaragua.",
+    provider: {
+        "@type": "LocalBusiness",
+        name: "PinoleroPrints",
+        url: `${SITE.url}/`,
+        telephone: "+505 8820 7075",
+    },
+    areaServed: { "@type": "Country", name: "Nicaragua" },
+};
+---
+
+<Layout
+    title="Servicios para empresas | PinoleroPrints"
+    description="Diseño gráfico, identidad de marca y personalización corporativa para PYMEs y empresas en Nicaragua. Producción propia y acompañamiento de diseño en un mismo lugar."
+    canonical={`${SITE.url}/servicios-empresas/`}
+    structuredData={structuredData}
+>
+    <Header navLinks={INNER_NAV_LINKS} whatsappUrl={whatsappUrl} />
+
+    <main>
+        <article class="product-detail section container">
+            <nav class="breadcrumb" aria-label="Ruta de navegación">
+                <a href="/">Inicio</a>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page">Servicios para empresas</span>
+            </nav>
+
+            <div class="section-header section-header--left">
+                <h1>Personalización e identidad de marca para empresas</h1>
+                <p>
+                    Llevamos la identidad de tu empresa a cada detalle. Creamos
+                    diseños y personalizamos productos corporativos con
+                    sublimación, DTF, bordado y grabado. Desde uniformes y
+                    artículos promocionales hasta regalos empresariales, hacemos
+                    que tu marca destaque con calidad, coherencia y
+                    personalidad. Todo con un mismo equipo, desde la idea hasta
+                    el producto final.
+                </p>
+            </div>
+
+            <div class="business-page-grid">
+                <section class="business-track business-track--teaser">
+                    <h2>De tu idea a una marca que destaca</h2>
+                    <ol class="business-steps">
+                        {BUSINESS_STEPS.map((paso, i) => (
+                            <li>
+                                <span class="business-step-n">
+                                    {String(i + 1).padStart(2, "0")}
+                                </span>
+                                <div>
+                                    <h3>{paso.titulo}</h3>
+                                    <p>{paso.texto}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ol>
+                    <div class="gradient-blur" aria-hidden="true">
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                        <div></div>
+                    </div>
+                    <span class="business-track-teaser-label">
+                        Próximamente
+                    </span>
+                </section>
+            </div>
+
+            <div class="detail-block">
+                <h2>Hagamos crecer la imagen de tu empresa</h2>
+                <p>
+                    ¿Necesitás uniformes personalizados, artículos promocionales
+                    o desarrollar la identidad visual de tu empresa? Contanos
+                    qué tenés en mente. Te asesoramos y encontramos la mejor
+                    manera de llevar tu marca a cada producto.
+                </p>
+                <a
+                    href={whatsappUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-primary big"
+                >
+                    Solicitá una asesoría para tu empresa
+                </a>
+            </div>
+
+            <p class="back-link">
+                <a href="/">Conocé más de PinoleroPrints</a>
+            </p>
+        </article>
+    </main>
+
+    <Footer />
+</Layout>
