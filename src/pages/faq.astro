@@ -1,0 +1,98 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import {
+  PRODUCTS,
+  INNER_NAV_LINKS,
+  SITE,
+  ATTENTION_HOURS,
+  whatsappWithText,
+} from "@/constants";
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: [
+    {
+      "@type": "Question",
+      name: "¿Cuál es el horario de atención?",
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: `Atendemos de ${ATTENTION_HOURS}.`,
+      },
+    },
+    ...PRODUCTS.flatMap((producto) =>
+      producto.faq.map((item) => ({
+        "@type": "Question",
+        name: `${item.pregunta} (${producto.nombre})`,
+        acceptedAnswer: { "@type": "Answer", text: item.respuesta },
+      })),
+    ),
+  ],
+};
+---
+
+<Layout
+  title="Preguntas frecuentes | PinoleroPrints"
+  description="Respuestas sobre camisetas, tote bags y tazas personalizadas: precios, diseños, cantidades y tiempos de entrega en Nicaragua."
+  canonical={`${SITE.url}/faq/`}
+  structuredData={structuredData}
+>
+  <Header
+    navLinks={INNER_NAV_LINKS}
+    whatsappUrl={whatsappWithText("Hola PinoleroPrints, tengo una consulta.")}
+  />
+
+  <main>
+    <article class="product-detail section container">
+      <h1>Preguntas frecuentes</h1>
+      <p>
+        Aquí respondemos las dudas más comunes sobre nuestros productos
+        personalizados. Si no encuentras tu respuesta, escríbenos por WhatsApp.
+      </p>
+
+      <section class="detail-block">
+        <h2>Generales</h2>
+        <details class="faq-item">
+          <summary><h3>¿Cuál es el horario de atención?</h3></summary>
+          <p>Atendemos de {ATTENTION_HOURS}.</p>
+        </details>
+      </section>
+
+      {
+        PRODUCTS.map((producto) => (
+          <section class="detail-block">
+            <h2>{producto.nombre}</h2>
+            {producto.faq.map((item) => (
+              <details class="faq-item">
+                <summary><h3>{item.pregunta}</h3></summary>
+                <p>{item.respuesta}</p>
+              </details>
+            ))}
+            <a
+              href={`/productos/${producto.slug}`}
+              class="faq-link"
+            >
+              Ver {producto.nombre.toLowerCase()} personalizados
+            </a>
+          </section>
+        ))
+      }
+
+      <div class="detail-block">
+        <h2>¿Tienes otra pregunta?</h2>
+        <a
+          href={whatsappWithText("Hola PinoleroPrints, tengo una consulta.")}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary big"
+        >
+          Preguntar por WhatsApp
+        </a>
+      </div>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

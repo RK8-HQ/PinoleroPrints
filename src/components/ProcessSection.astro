@@ -1,0 +1,59 @@
+---
+export interface Props {
+  whatsappUrl: string;
+}
+
+const { whatsappUrl } = Astro.props;
+
+const pasos = [
+  {
+    titulo: "Contanos tu idea",
+    texto: "Decinos el producto, la cantidad aproximada y qué diseño querés usar.",
+  },
+  {
+    titulo: "Revisamos el arte",
+    texto: "Chequeamos resolución, zona de impresión y la técnica que conviene.",
+  },
+  {
+    titulo: "Te cotizamos",
+    texto: "Con esos datos armamos el precio y el plazo de tu pedido.",
+  },
+  {
+    titulo: "Aprobás el diseño",
+    texto: "Revisás textos, colores y medidas antes de que empecemos a producir.",
+  },
+  {
+    titulo: "Producimos y entregamos",
+    texto: "Fabricamos tu pedido y coordinamos la entrega o el retiro.",
+  },
+];
+---
+
+<section id="como-funciona" class="section">
+  <div class="container">
+    <div class="section-header">
+      <h2>Cómo funciona</h2>
+      <p>Claro desde el primer mensaje. Sin formularios largos ni compromisos.</p>
+    </div>
+
+    <div class="steps-grid">
+      {
+        pasos.map((paso, i) => (
+          <div class="step">
+            <span class="step-number">{String(i + 1).padStart(2, "0")}</span>
+            <h3>{paso.titulo}</h3>
+            <p>{paso.texto}</p>
+          </div>
+        ))
+      }
+    </div>
+
+    <p class="steps-note">
+      Para una cotización más rápida, mandanos
+      <strong>producto, cantidad, diseño y fecha aproximada</strong> por WhatsApp.
+      <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
+        Escribinos →
+      </a>
+    </p>
+  </div>
+</section>

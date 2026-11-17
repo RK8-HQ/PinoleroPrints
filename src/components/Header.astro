@@ -27,11 +27,13 @@ const { navLinks, whatsappUrl } = Astro.props;
             ))}
         </nav>
 
-        <a href={whatsappUrl} target="_blank" class="btn-primary">
+        <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" class="btn-primary">
             WhatsApp
         </a>
     </div>
 </header>
+
+<a href="/faq" class="mobile-faq-link">¿Tenés dudas? Ver preguntas frecuentes →</a>
 
 <script>
     const menuBtn = document.querySelector(".menu-btn");

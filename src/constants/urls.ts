@@ -13,3 +13,11 @@ export const URLS: Urls = {
   tiktok: "https://www.tiktok.com/@pinolero.prints?_r=1&_t=ZS-96E0c3ZmL3s",
   rk8: "https://rk8.dev",
 };
+
+export const whatsappWithText = (text: string) =>
+  `${URLS.whatsapp}?text=${encodeURIComponent(text)}`;
+
+export const whatsappCotizacion = (producto: string) =>
+  whatsappWithText(
+    `Hola PinoleroPrints, quiero una cotización para ${producto}. ¿Me podrias dar precios y tiempo de entrega?`,
+  );

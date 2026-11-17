@@ -1,14 +1,14 @@
 ---
 import { Image } from "astro:assets";
 import type { Product } from "@/constants";
+import { whatsappCotizacion } from "@/constants/urls";
 
 export interface Props {
-  products: Omit<Product, "imagen">[];
+  products: Product[];
   productImages: ImageMetadata[];
-  whatsappUrl: string;
 }
 
-const { products, productImages, whatsappUrl } = Astro.props;
+const { products, productImages } = Astro.props;
 ---
 
 <section id="catalogo" class="catalogo">
@@ -28,10 +28,17 @@ const { products, productImages, whatsappUrl } = Astro.props;
           />
 
           <div class="product-content">
-            <span>{producto.nombre}</span>
+            <a href={`/productos/${producto.slug}`} class="product-name">
+              {producto.nombre}
+            </a>
 
-            <a href={whatsappUrl} target="_blank" class="btn-primary">
-              Comprar
+            <a
+              href={whatsappCotizacion(producto.nombre.toLowerCase())}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-primary"
+            >
+              Cotizar
             </a>
           </div>
         </div>

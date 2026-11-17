@@ -5,21 +5,31 @@ import HeroSection from "@/components/HeroSection.astro";
 import ServicesSection from "@/components/ServicesSection.astro";
 import CatalogSection from "@/components/CatalogSection.astro";
 import AboutSection from "@/components/AboutSection.astro";
+import ProcessSection from "@/components/ProcessSection.astro";
+import QuoteSection from "@/components/QuoteSection.astro";
 import Footer from "@/components/Footer.astro";
 
-import { URLS, NAV_LINKS, SERVICES, PRODUCTS } from "@/constants";
+import { NAV_LINKS, SERVICES, PRODUCTS, whatsappWithText } from "@/constants";
 import { camisetas, totebags, mugs } from "@/assets";
 ---
 
 <Layout>
-    <Header navLinks={NAV_LINKS} whatsappUrl={URLS.whatsapp} />
-    <HeroSection whatsappUrl={URLS.whatsapp} />
+    <Header
+        navLinks={NAV_LINKS}
+        whatsappUrl={whatsappWithText("Hola PinoleroPrints, tengo una consulta.")}
+    />
+    <HeroSection
+        whatsappUrl={whatsappWithText(
+            "Hola PinoleroPrints, quiero una cotización.",
+        )}
+    />
     <ServicesSection services={SERVICES} />
+    <ProcessSection whatsappUrl={whatsappWithText("Hola PinoleroPrints, quiero una cotización.")} />
     <CatalogSection
         products={PRODUCTS}
         productImages={[camisetas, totebags, mugs]}
-        whatsappUrl={URLS.whatsapp}
     />
     <AboutSection />
+    <QuoteSection whatsappUrl={whatsappWithText("Hola PinoleroPrints, quiero una cotización.")} />
     <Footer />
 </Layout>

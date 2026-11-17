@@ -1,8 +1,10 @@
-export { URLS } from "./urls.ts";
+export { URLS, whatsappWithText, whatsappCotizacion } from "./urls.ts";
 export type { Urls } from "./urls.ts";
+export { ATTENTION_HOURS } from "./contact.ts";
+export { SITE, localBusinessSchema } from "./seo.ts";
 export { SERVICES } from "./services.ts";
 export type { Service } from "./services.ts";
 export { PRODUCTS } from "./products.ts";
 export type { Product } from "./products.ts";
-export { NAV_LINKS } from "./navigation.ts";
+export { NAV_LINKS, INNER_NAV_LINKS } from "./navigation.ts";
 export type { NavLink } from "./navigation.ts";

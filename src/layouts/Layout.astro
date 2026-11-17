@@ -1,5 +1,20 @@
 ---
 import "@/styles/global.css";
+import { SITE, localBusinessSchema } from "@/constants";
+
+interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  structuredData?: Record<string, unknown>;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  canonical = `${SITE.url}/`,
+  structuredData = localBusinessSchema,
+} = Astro.props;
 ---
 
 <!doctype html>
@@ -12,22 +27,13 @@ import "@/styles/global.css";
         <link rel="icon" href="/favicon.ico" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <meta name="theme-color" content="#0d0d0d" />
-        <meta
-            name="description"
-            content="PinoleroPrints ofrece diseños personalizados, sublimación y productos creativos en Nicaragua."
-        />
-        <link rel="canonical" href="https://pinoleroprints.rk8.dev/" />
+        <meta name="description" content={description} />
+        <link rel="canonical" href={canonical} />
 
         <!-- Open Graph -->
-        <meta
-            property="og:title"
-            content="PinoleroPrints | Diseños y Sublimación en Nicaragua"
-        />
-        <meta
-            property="og:description"
-            content="Diseños personalizados, sublimación y productos creativos."
-        />
-        <meta property="og:url" content="https://pinoleroprints.rk8.dev/" />
+        <meta property="og:title" content={title} />
+        <meta property="og:description" content={description} />
+        <meta property="og:url" content={canonical} />
         <meta property="og:type" content="website" />
         <meta property="og:site_name" content="PinoleroPrints" />
         <meta property="og:locale" content="es_NI" />
@@ -40,54 +46,29 @@ import "@/styles/global.css";
         <meta property="og:image:height" content="630" />
         <meta
             property="og:image:alt"
-            content="PinoleroPrints - De tu cabeza a tus manos. Ropa, tazas, stickers y más."
+            content="PinoleroPrints - De tu cabeza a tus manos. Camisetas, tote bags, tazas y más."
         />
 
         <!-- Twitter/X -->
         <meta name="twitter:card" content="summary_large_image" />
-        <meta
-            name="twitter:title"
-            content="PinoleroPrints | Diseños y Sublimación en Nicaragua"
-        />
-        <meta
-            name="twitter:description"
-            content="Diseños personalizados, sublimación y productos creativos."
-        />
+        <meta name="twitter:title" content={title} />
+        <meta name="twitter:description" content={description} />
         <meta
             name="twitter:image"
             content="https://pinoleroprints.rk8.dev/og-image.jpg"
         />
         <meta
             name="twitter:image:alt"
-            content="PinoleroPrints - De tu cabeza a tus manos. Ropa, tazas, stickers y más."
+            content="PinoleroPrints - De tu cabeza a tus manos. Camisetas, tote bags, tazas y más."
         />
 
-        <title>PinoleroPrints | Diseños y Sublimación en Nicaragua</title>
+        <title>{title}</title>
 
-        <script type="application/ld+json">
-            {
-                "@context": "https://schema.org",
-                "@type": "LocalBusiness",
-                "name": "PinoleroPrints",
-                "description": "Diseños personalizados, sublimación y productos creativos en Nicaragua.",
-                "url": "https://pinoleroprints.rk8.dev",
-                "sameAs": [
-                    "https://www.facebook.com/share/1H3nidLACr/",
-                    "https://www.instagram.com/pinoleroprints",
-                    "https://www.tiktok.com/@pinolero.prints"
-                ],
-                "telephone": "+50588207075",
-                "priceRange": "$$",
-                "address": {
-                    "@type": "PostalAddress",
-                    "addressCountry": "NI"
-                },
-                "geo": {
-                    "@type": "GeoCoordinates",
-                    "addressCountry": "NI"
-                }
-            }
-        </script>
+        <script
+            type="application/ld+json"
+            is:inline
+            set:html={JSON.stringify(structuredData).replace(/</g, "\\u003c")}
+        ></script>
     </head>
     <body>
         <slot />

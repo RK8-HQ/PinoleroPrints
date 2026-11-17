@@ -1,0 +1,110 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import Layout from "@/layouts/Layout.astro";
+import Header from "@/components/Header.astro";
+import Footer from "@/components/Footer.astro";
+import { PRODUCTS, INNER_NAV_LINKS, SITE, type Product } from "@/constants";
+import { whatsappCotizacion } from "@/constants/urls";
+import { camisetas, totebags, mugs } from "@/assets";
+
+interface Props {
+  producto: Product;
+}
+
+const productImages: Record<string, ImageMetadata> = {
+  camisetas,
+  "tote-bags": totebags,
+  mugs,
+};
+
+export function getStaticPaths() {
+  return PRODUCTS.map((producto) => ({
+    params: { slug: producto.slug },
+    props: { producto },
+  }));
+}
+
+const { producto } = Astro.props;
+const whatsappUrl = whatsappCotizacion(producto.nombre.toLowerCase());
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: producto.nombre,
+  serviceType: producto.nombre,
+  description: producto.resumen,
+  provider: {
+    "@type": "LocalBusiness",
+    name: "PinoleroPrints",
+    url: `${SITE.url}/`,
+    telephone: "+505 8820 7075",
+  },
+  areaServed: { "@type": "Country", name: "Nicaragua" },
+};
+---
+
+<Layout
+  title={`${producto.nombre} personalizados | PinoleroPrints`}
+  description={producto.resumen}
+  canonical={`${SITE.url}/productos/${producto.slug}/`}
+  structuredData={structuredData}
+>
+  <Header navLinks={INNER_NAV_LINKS} whatsappUrl={whatsappUrl} />
+
+  <main>
+    <article class="product-detail section container">
+      <nav class="breadcrumb" aria-label="Ruta de navegación">
+        <a href="/">Inicio</a><span aria-hidden="true">/</span>
+        <a href="/#catalogo">Catálogo</a><span aria-hidden="true">/</span>
+        <span aria-current="page">{producto.nombre}</span>
+      </nav>
+
+      <div class="product-detail-grid">
+        <div>
+          <h1>{producto.nombre} personalizados</h1>
+          {producto.descripcion.map((parrafo) => <p>{parrafo}</p>)}
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-primary big"
+          >
+            Cotizar por WhatsApp
+          </a>
+        </div>
+
+        <Image
+          src={productImages[producto.slug]}
+          alt={producto.alt}
+          class="product-detail-image"
+          loading="eager"
+        />
+      </div>
+
+      {
+        producto.detalles.map((detalle) => (
+          <section class="detail-block">
+            <h2>{detalle.titulo}</h2>
+            <p>{detalle.texto}</p>
+          </section>
+        ))
+      }
+
+      <section class="detail-block">
+        <h2>Preguntas frecuentes</h2>
+        {
+          producto.faq.map((item) => (
+            <details class="faq-item">
+              <summary><h3>{item.pregunta}</h3></summary>
+              <p>{item.respuesta}</p>
+            </details>
+          ))
+        }
+      </section>
+
+      <p class="back-link"><a href="/#catalogo">Volver al catálogo</a></p>
+    </article>
+  </main>
+
+  <Footer />
+</Layout>

@@ -1,6 +1,7 @@
 ---
 import { Image } from "astro:assets";
 import { camisablanca } from "@/assets";
+import { ATTENTION_HOURS } from "@/constants";
 
 export interface Props {
   whatsappUrl: string;
@@ -24,8 +25,19 @@ const { whatsappUrl } = Astro.props;
         sublimación, DTF, bordado y grabado láser.
       </p>
 
+      <ul class="hero-facts">
+        <li>Cotización sin compromiso</li>
+        <li>Atención {ATTENTION_HOURS}</li>
+        <li>Diseño a medida</li>
+      </ul>
+
       <div class="hero-buttons">
-        <a href={whatsappUrl} target="_blank" class="btn-primary big">
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-primary big"
+        >
           Cotizar por WhatsApp
         </a>
 

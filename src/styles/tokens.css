@@ -1,0 +1,19 @@
+:root {
+    --color-bg: #0d0d0d;
+    --color-surface: #151515;
+    --color-nav-bg: #111111;
+    --color-footer-bg: #000000;
+
+    --color-text: #ffffff;
+    --color-text-muted: #b3b3b3;
+    --color-text-subtle: #999999;
+    --color-text-faint: #888888;
+
+    --color-primary: #3b82f6;
+    --color-primary-hover: #60a5fa;
+
+    --color-border: rgba(255, 255, 255, 0.1);
+    --color-border-strong: rgba(255, 255, 255, 0.2);
+    --color-soft: rgba(255, 255, 255, 0.05);
+    --color-overlay: rgba(0, 0, 0, 0.7);
+}
