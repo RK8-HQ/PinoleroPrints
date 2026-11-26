@@ -243,6 +243,10 @@ a {
     transition: 0.3s;
 }
 
+.product-card {
+    position: relative;
+}
+
 .card:hover,
 .product-card:hover {
     border-color: var(--color-primary);
@@ -259,8 +263,19 @@ a {
     text-wrap: balance;
 }
 
-.product-name:hover {
+.product-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+
+.product-card:hover .product-name {
     color: var(--color-accent);
+}
+
+.product-card .btn-primary {
+    position: relative;
+    z-index: 1;
 }
 
 .card p {
